@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRITHDAY! ✨</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==================== SEMUA STYLE CSS DI SINI ==================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #e3f2fd; /* Warna biru muda pastel untuk halaman 2, 3, 4 */
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slide-container {
+            width: 1000px;
+            height: 600px;
+            background-color: #ffffff;
+            position: relative;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            display: none; /* Sembunyikan slide secara default */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 40px;
+            transition: all 0.5s ease-in-out;
+            z-index: 5;
+        }
+
+        /* Menampilkan slide aktif */
+        .slide-container.active {
+            display: flex;
+            animation: fadin 0.8s ease-in-out;
+        }
+
+        @keyframes fadin {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: #1565c0; /* Judul berwarna biru tua tegas */
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: #555;
+            text-align: center;
+            max-width: 700px;
+            line-height: 1.6;
+        }
+
+        .btn-next {
+            position: absolute;
+            bottom: 40px;
+            right: 50px;
+            padding: 12px 35px;
+            background-color: #1e88e5;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(30, 136, 229, 0.4);
+            transition: 0.3s;
+            z-index: 10;
+        }
+
+        .btn-next:hover {
+            background-color: #1565c0;
+            transform: translateY(-3px);
+        }
+
+        /* ANIMASI UNTUK FOTO KUE & FOTO BUNGA */
+        .art-container {
+            display: flex;
+            gap: 60px;
+            margin-bottom: 30px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cake-img {
+            width: 350px; 
+            height: auto;
+            object-fit: contain;
+            animation: floatGambar 3s ease-in-out infinite;
+        }
+
+        .bouquet-img {
+            width: 350px; 
+            height: auto;
+            object-fit: contain;
+            animation: floatGambar 3s ease-in-out infinite 0.5s; 
+        }
+
+        @keyframes floatGambar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); } 
+        }
+
+        /* KODE BARU: STYLE UNTUK PARTIKEL HUJAN CONFETTI/EMOJI */
+        .confetti {
+            position: absolute;
+            top: -20px;
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+
+        /* S2: FOTO GRID */
+        .grid-foto {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .frame-polaroid {
+            background: white;
+            padding: 15px 15px 35px 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transform: rotate(-3deg);
+            transition: 0.3s;
+        }
+        .frame-polaroid:nth-child(2) { transform: rotate(3deg); }
+        .frame-polaroid:hover { transform: rotate(0deg) scale(1.05); }
+        
+        .frame-polaroid img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            background-color: #ddd;
+        }
+
+        /* S3: SPLIT */
+        .split-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            width: 100%;
+            padding: 0 40px;
+        }
+        .text-left {
+            flex: 1;
+            text-align: left;
+        }
+        .text-left h1 { text-align: left; font-size: 2.8rem; }
+        .text-left p { text-align: left; font-size: 1.1rem; }
+
+        .surat-terimakasih {
+            font-family: 'Caveat', cursive;
+            font-size: 2rem;
+            color: #333;
+            background: #fffde7;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        /* STYLE UNTUK FOTO DI SLIDE AKHIR */
+        .foto-akhir-container {
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .foto-akhir {
+            max-width: 200px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border: 5px solid white;
+            animation: fadeInPhoto 1s ease-in-out;
+        }
+
+        @keyframes fadeInPhoto {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container active" id="slide1" style="background: url('back.jpg') no-repeat center center; background-size: cover;">
+        
+        <div class="art-container">
+            <img src="animasi.png" alt="Kue Ultah" class="cake-img">
+            <img src="bunga.png" alt="Buket Bunga" class="bouquet-img">
+        </div>
+        
+        <h1>Happy Birthday Ninink! 🎉</h1>
+        <button class="btn-next" onclick="pindahSlide(2)"> next ➔</button>
+    </div>
+
+    <div class="slide-container" id="slide2">
+        <h1>The Moment 📸</h1>
+        <p>foto ini lucu, jadi aku masukin sini</p>
+        <div class="grid-foto">
+            <div class="frame-polaroid">
+                <img src="foto1.jpeg" alt="Foto Memori 1">
+                <p style="font-size: 0.9rem; margin-top: 10px;">frist photostudio! ✨</p>
+            </div>
+            <div class="frame-polaroid">
+                <img src="foto2.jpeg" alt="Foto Memori 2">
+                <p style="font-size: 0.9rem; margin-top: 10px;"> lucu aja si...</p>
+            </div>
+            <div class="frame-polaroid">
+                <img src="foto3.jpeg" alt="Foto Memori 3">
+                <p style="font-size: 0.9rem; margin-top: 10px;"> gemessss! ✨</p>
+            </div>
+        </div>
+        <button class="btn-next" onclick="pindahSlide(3)"> next ➔</button>
+    </div>
+
+    <div class="slide-container" id="slide3">
+        <div class="split-content">
+            <div class="text-left">
+                <h1>Happy brithday nininkkkk!</h1>
+                <p>selamat ulang tahun yya, semoga hal baik selalu beriringan sama kamu, semoga semesta senantiasa berpihak ke kamu,
+                    semoga jalan untuk mencapai masa depan yang cerah di permudahkan, terus tumbuh, terus melangkah dan berbahagia, 
+                    aku selalu bangga atas setiap proses yang sudah kamu lalui, happy bday, i will always support u from afar🤍</p>
+            </div>
+            <div class="single-photo">
+                <div class="frame-polaroid" style="transform: rotate(2deg);">
+                    <img src="fotonink.jpeg" alt="😶‍🌫️">
+                    <p style="font-size: 0.9rem; margin-top: 10px;">Wish you all the best!</p>
+                </div>
+            </div>
+        </div>
+        <button class="btn-next" onclick="pindahSlide(4)"> next ➔</button>
+    </div>
+
+    <div class="slide-container" id="slide4">
+        <div class="foto-akhir-container">
+            <img src="stikerbocil.jpg" alt="!!" class="foto-akhir">
+        </div>
+        <div class="surat-terimakasih">
+            thank u for being such a great person. <br>
+            aku udah gatau lagi harus mau billing apa terimakasih yang keberapa kalinya untuk 
+            semua hal hal yang udh kita lewatin bareng bareng,
+            if u need me im always here for u i would choose you to be my bestfriend in 
+            every life time agaim and again love uu <br>
+            Jangan bosen-bosen berteman sama aku ya!
+        </div>
+        <p style="margin-top: 20px; font-weight: bold; color: #1e88e5;">- it's your special day!! -</p>
+        <button class="btn-next" onclick="pindahSlide(1)"> selesai ↺</button>
+    </div>
+
+    <audio id="musik" src="audio.mpeg" loop></audio>
+
+    <script>
+        function pindahSlide(nomorSlide) {
+            // musik otomatis menyala saat di klik next
+            const musik = document.getElementById('musik');
+            if (musik) {
+                musik.play().catch(error => {
+                    console.log("Musik terhambat kebijakan browser.");
+                });
+            }
+
+            // Memicu ledakan confetti tambahan saat ganti slide
+            for (let i = 0; i < 15; i++) {
+                buatConfetti();
+            }
+
+            const semuaSlide = document.querySelectorAll('.slide-container');
+            semuaSlide.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            const slideTujuan = document.getElementById('slide' + nomorSlide);
+            if(slideTujuan) {
+                slideTujuan.classList.add('active');
+            }
+        }
+
+        // FUNGSI JAVASCRIPT UNTUK MEMBUAT HUJAN EMOJI/CONFETTI
+        const emojipartikel = ['✨', '🎈', '🎉', '🌸', '🤍'];
+        
+        function buatConfetti() {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            confetti.innerText = emojipartikel[Math.floor(Math.random() * emojipartikel.length)];
+            
+            // Atur posisi jatuh acak
+            confetti.style.left = Math.random() * 100 + 'vw';
+            // Atur kecepatan jatuh acak (antara 2 sampai 5 detik)
+            confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
+            // Atur ukuran acak
+            confetti.style.fontSize = Math.random() * 15 + 15 + 'px';
+            
+            document.body.appendChild(confetti);
+            
+            // Hapus element dari html setelah jatuh agar tidak membuat lemot
+            setTimeout(() => {
+                confetti.remove();
+            }, 5000);
+        }
+
+        // Otomatis bikin hujan bintang tipis-tipis setiap 400ms pas web dibuka
+        setInterval(buatConfetti, 400);
+    </script>
+</body>
+</html>
